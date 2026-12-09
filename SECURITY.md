@@ -52,7 +52,7 @@ If the problem is in an OS package or in ComplianceAsCode content rather than in
 
 - RHEL 10 images have no CVE scan yet. Use your own scanner on them.
 - The known risks of the current roles are listed on the [StigReady organization page](https://github.com/stigready). You do not need to report those, but new detail is welcome.
-- Role release tags are not signed or protected yet. Pin a tag and review the diff before you upgrade.
+- Role release tags (`v*`) are protected against changes and deletion, but they are not signed. Pin a tag and review the diff before you upgrade.
 
 ## Testing
 
