@@ -4,6 +4,15 @@ Hardened Linux AMIs on AWS Marketplace, and the open Ansible roles behind them.
 
 [stigready.com](https://stigready.com) · [AWS Marketplace seller page](https://aws.amazon.com/marketplace/seller-profile?id=seller-h3qxnolnrqakk) · [contact@stigready.com](mailto:contact@stigready.com)
 
+## Products
+
+| Product | What it is | Where |
+|---|---|---|
+| [StigReady Base](https://stigready.com/#base-tier) | Hardened Linux AMI with the STIG disk layout and key-only SSH. No benchmark profile applied; bring your own. | [AWS Marketplace seller page](https://aws.amazon.com/marketplace/seller-profile?id=seller-h3qxnolnrqakk) |
+| [StigReady Applied](https://stigready.com/applied/) | Base plus STIG or CIS Benchmark Level 1 / Level 2 remediation, scored in-build with OpenSCAP, with an evidence bundle on request. | [AWS Marketplace seller page](https://aws.amazon.com/marketplace/seller-profile?id=seller-h3qxnolnrqakk) |
+| [StigForge](https://stigready.com/#stigforge) | Public CIS and STIG Ansible roles, generated from ComplianceAsCode (SSG). | Role repos on [GitHub](https://github.com/orgs/stigready/repositories?q=cis+OR+stig), listed below. Our Ansible Galaxy namespace is [`stigready`](https://galaxy.ansible.com/ui/namespaces/stigready/); no roles are published there yet. |
+| stigvalidated (coming soon) | A second set of tests for each StigForge role, described below. Nothing is published yet. | [stigready.com/#stigvalidated](https://stigready.com/#stigvalidated) |
+
 ## Images on AWS Marketplace
 
 - **[StigReady Base](https://stigready.com/#base-tier)** (24 images, 18 on AWS Marketplace now): the STIG disk layout (separate `/home`, `/tmp`, `/var`, `/var/log`, `/var/log/audit` and `/var/tmp` on the images built from the OS installer; Amazon Linux 2023 is built from Amazon's prebuilt image and gets a separate `/var/log/audit`, the one partition its STIG requires), key-only SSH, IMDSv2 required and the SSM Agent installed. No benchmark profile is applied; bring your own. Rocky Linux, AlmaLinux and RHEL 8, 9 and 10; Ubuntu 24.04 and 26.04; Amazon Linux 2023. $0.02/hr or $149/yr per instance.
@@ -19,7 +28,7 @@ A score measures an image against a profile. It is not a certification, an autho
 
 ## StigForge: the Ansible roles
 
-Public role repos, generated from ComplianceAsCode (SSG 0.1.82) remediation content. Some add StigForge-written tasks under `tasks/supplement/`. No OpenSCAP results ship with a role: scan your own host after you apply it. Pin the latest release tag shown in each repo, never `main`, and review the diff before you upgrade; release tags (`v*`) are protected against changes and deletion, but they are not signed. Test on a non-production host and take a snapshot first, because the roles have no rollback.
+Public role repos, generated from ComplianceAsCode (SSG 0.1.82) remediation content. The roles are on GitHub today. Our Ansible Galaxy namespace [`stigready`](https://galaxy.ansible.com/ui/namespaces/stigready/) exists, but no roles are published there yet. Some add StigForge-written tasks under `tasks/supplement/`. No OpenSCAP results ship with a role: scan your own host after you apply it. Pin the latest release tag shown in each repo, never `main`, and review the diff before you upgrade; release tags (`v*`) are protected against changes and deletion, but they are not signed. Test on a non-production host and take a snapshot first, because the roles have no rollback.
 
 Known risks in the current roles, not yet described in their READMEs: the ubuntu24-stig firewall can block SSH, depending on which rules are turned on; stigready-baseline and the RHEL-family STIG roles can rewrite `/etc/fstab` entries to device names, which can stop a host booting; a failed task, including FIPS enablement, can still let the play report success; some roles, rhel9-stig among them, set auditd to halt the host when its log disk fills; and the RHEL-family STIG roles lock root after failed logins with no automatic unlock.
 
@@ -41,7 +50,9 @@ Versions below are the publisher versions as SSG 0.1.82 renders them. CIS may ha
 
 DISA and CIS publish no STIG or benchmark for CentOS Stream; those roles apply the RHEL content. [stigready-baseline](https://github.com/stigready/stigready-baseline) is a small hand-written role (sshd, kernel sysctls, mount options). It is not a STIG or CIS profile and not SSG content.
 
-**stigvalidated (coming soon):** a second set of tests for each StigForge role: a CINC Auditor test for each SSG rule the role applies that has an OVAL check, written from that check. When it ships, each hardened image will have its rule-by-rule comparison of these tests with the OpenSCAP scan published, and the test profiles for each role will be public. Nothing is published yet.
+## stigvalidated (coming soon)
+
+A second set of tests for each StigForge role: a CINC Auditor test for each SSG rule the role applies that has an OVAL check, written from that check. When it ships, each hardened image will have its rule-by-rule comparison of these tests with the OpenSCAP scan published, and the test profiles for each role will be public. Nothing is published yet. Release status: [blog post on the Galaxy and stigvalidated dates](https://stigready.com/blog/stigforge-galaxy-and-stigvalidated-release-dates.html).
 
 ## Where to start
 
