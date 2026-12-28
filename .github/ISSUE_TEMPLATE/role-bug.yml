@@ -22,7 +22,7 @@ body:
     id: tag
     attributes:
       label: Tag
-      description: The release tag you applied, for example v0.3.49. If you used main or a commit, say so.
+      description: The release tag you applied, for example v0.3.58. If you used main or a commit, say so.
     validations:
       required: true
   - type: input
