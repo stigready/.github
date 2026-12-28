@@ -11,7 +11,7 @@ Hardened Linux AMIs on AWS Marketplace, and the open Ansible roles behind them.
 | [StigReady Base](https://stigready.com/#base-tier) | Hardened Linux AMI with the STIG disk layout and key-only SSH. No benchmark profile applied; bring your own. | [AWS Marketplace seller page](https://aws.amazon.com/marketplace/seller-profile?id=seller-h3qxnolnrqakk) |
 | [StigReady Applied](https://stigready.com/applied/) | Base plus STIG or CIS Benchmark Level 1 / Level 2 remediation, scored in-build with OpenSCAP, with an evidence bundle on request. | [AWS Marketplace seller page](https://aws.amazon.com/marketplace/seller-profile?id=seller-h3qxnolnrqakk) |
 | [StigForge](https://stigready.com/#stigforge) | Public CIS and STIG Ansible roles, generated from ComplianceAsCode (SSG). | Role repos on [GitHub](https://github.com/orgs/stigready/repositories?q=cis+OR+stig), listed below. Our Ansible Galaxy namespace is [`stigready`](https://galaxy.ansible.com/ui/namespaces/stigready/); five roles are published there so far, all at 0.3.58. |
-| [stigvalidated](https://stigready.com/#stigvalidated) | A second set of tests for each StigForge role, described below. 20 of 23 profile repositories are public on GitHub. | [stigready.com/#stigvalidated](https://stigready.com/#stigvalidated) |
+| [stigvalidated](https://stigready.com/#stigvalidated) | A second set of tests for each StigForge role, described below. 22 of 23 profile repositories are public on GitHub. | [stigready.com/#stigvalidated](https://stigready.com/#stigvalidated) |
 
 ## Images on AWS Marketplace
 
@@ -52,9 +52,9 @@ Versions below are the publisher versions as the SSG version of each current rol
 
 DISA and CIS publish no STIG or benchmark for CentOS Stream; those roles apply the RHEL content. [stigready-baseline](https://github.com/stigready/stigready-baseline) is a small hand-written role (sshd, kernel sysctls, mount options). It is not a STIG or CIS profile and not SSG content.
 
-## stigvalidated: 20 of 23 public
+## stigvalidated: 22 of 23 public
 
-A second set of tests for each StigForge role: a CINC Auditor test for each SSG rule the role applies that has an OVAL check, written from that check. As of December 28, 2026, 20 of the 23 stigvalidated test profile repositories in this release are public on GitHub; the [full list is on stigready.com](https://stigready.com/#stigvalidated). The other 3 (stigvalidated-rhel8_cis, stigvalidated-rhel8_stig and stigvalidated-ubuntu24_stig) are not public yet. The OpenSCAP and StigValidated agreement gate runs on every hardened image, and promotion is blocked if the two engines disagree. Release status: [blog post on the Galaxy and stigvalidated dates](https://stigready.com/blog/stigforge-galaxy-and-stigvalidated-release-dates.html).
+A second set of tests for each StigForge role: a CINC Auditor test for each SSG rule the role applies that has an OVAL check, written from that check. As of December 28, 2026, 22 of the 23 stigvalidated test profile repositories in this release are public on GitHub; the [full list is on stigready.com](https://stigready.com/#stigvalidated). The remaining one (stigvalidated-ubuntu24_stig) is not public yet. The OpenSCAP and StigValidated agreement gate runs on every hardened image, and promotion is blocked if the two engines disagree. Release status: [blog post on the Galaxy and stigvalidated dates](https://stigready.com/blog/stigforge-galaxy-and-stigvalidated-release-dates.html).
 
 ## Where to start
 
